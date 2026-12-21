@@ -36,121 +36,229 @@ st.set_page_config(
 # Inject custom CSS to style the Streamlit app
 st.markdown("""
 <style>
-    /* Main header styling - gradient text effect */
+    :root {
+        --ink: #eef2ff;
+        --muted: #b8c5dd;
+        --cyan: #72e6f4;
+        --purple: #a68cff;
+        --navy: #0b1224;
+        --line: rgba(158, 181, 229, 0.25);
+        --glass: linear-gradient(145deg, rgba(50, 66, 99, 0.72), rgba(19, 27, 49, 0.88));
+        --glass-shadow: 0 12px 28px rgba(4, 8, 20, 0.34), inset 0 1px rgba(191, 208, 255, 0.1);
+        --accent: linear-gradient(105deg, #a589ff, #67dfef);
+    }
+
+    [data-testid="stAppViewContainer"] {
+        background:
+            radial-gradient(ellipse at 88% 12%, rgba(32, 155, 191, 0.19), transparent 42%),
+            radial-gradient(ellipse at 32% 63%, rgba(124, 62, 211, 0.19), transparent 54%),
+            linear-gradient(rgba(144, 172, 227, 0.045) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(144, 172, 227, 0.045) 1px, transparent 1px),
+            var(--navy);
+        background-size: auto, auto, 30px 30px, 30px 30px, auto;
+    }
+
+    [data-testid="stHeader"] {
+        background: rgba(11, 18, 36, 0.75);
+        border-bottom: 1px solid var(--line);
+        backdrop-filter: blur(12px);
+    }
+
+    [data-testid="stSidebar"] {
+        background: linear-gradient(165deg, #151f36, #0e1629 68%, #201b3d);
+        border-right: 1px solid var(--line);
+    }
+
+    .sidebar-brand, .sidebar-stats, .metric-card, .product-card, .search-card,
+    .segment-result, [data-testid="stMetric"], [data-testid="stPlotlyChart"] {
+        background: var(--glass);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        box-shadow: var(--glass-shadow);
+    }
+
+    .sidebar-brand {
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+        padding: 0.75rem;
+        margin-bottom: 0.4rem;
+    }
+    .sidebar-brand strong, .sidebar-brand small { display: block; }
+    .sidebar-brand small { color: var(--muted); }
+    .sidebar-logo {
+        display: grid;
+        place-items: center;
+        flex: 0 0 2.4rem;
+        height: 2.4rem;
+        border-radius: 10px;
+        background: linear-gradient(145deg, #825bf4, #3a789e);
+        box-shadow: 0 0 16px rgba(122, 102, 245, 0.34);
+    }
+
+    [data-testid="stSidebar"] [role="radiogroup"] { gap: 0.3rem; }
+    [data-testid="stSidebar"] [role="radiogroup"] label {
+        width: 100%;
+        padding: 0.42rem 0.55rem;
+        border: 1px solid transparent;
+        border-radius: 8px;
+    }
+    [data-testid="stSidebar"] [role="radiogroup"] label:hover {
+        background: rgba(148, 150, 238, 0.12);
+    }
+    [data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {
+        background: linear-gradient(100deg, rgba(131, 86, 246, 0.27), rgba(77, 195, 227, 0.17));
+        border-color: rgba(157, 160, 255, 0.56);
+        box-shadow: 0 0 14px rgba(126, 103, 238, 0.22);
+    }
+    [data-testid="stSidebar"] [role="radiogroup"] label:has(input:focus-visible) {
+        outline: 2px solid var(--cyan);
+        outline-offset: 2px;
+    }
+
+    .sidebar-legend {
+        border-top: 1px solid var(--line);
+        padding-top: 0.75rem;
+    }
+    .sidebar-legend h2, .sidebar-stats h2 {
+        font-size: 0.95rem;
+        line-height: 1.3;
+        padding: 0;
+        margin: 0 0 0.6rem;
+    }
+    .sidebar-legend ul, .sidebar-stats dl {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+    .sidebar-legend li {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        margin: 0 0 0.35rem;
+        padding: 0.38rem 0.56rem;
+        background: rgba(129, 151, 203, 0.12);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        font-size: 0.88rem;
+    }
+    .segment-dot {
+        flex: 0 0 0.62rem;
+        height: 0.62rem;
+        border-radius: 50%;
+        background: var(--segment-color);
+    }
+
+    .sidebar-stats { padding: 0.8rem; }
+    .sidebar-stats dl div {
+        display: flex;
+        justify-content: space-between;
+        gap: 0.45rem;
+        font-size: 0.8rem;
+        margin-top: 0.34rem;
+    }
+    .sidebar-stats dt { color: var(--muted); }
+    .sidebar-stats dd {
+        margin: 0;
+        text-align: right;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+    }
+
     .main-header {
-        font-size: 2.8rem;
-        font-weight: bold;
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        text-align: center;
-        padding: 1rem 0;
+        font-size: clamp(1.65rem, 3vw, 2.4rem);
+        font-weight: 750;
+        letter-spacing: -0.035em;
+        color: var(--ink);
     }
-    
-    /* Sub-header styling with bottom border */
     .sub-header {
-        font-size: 1.8rem;
-        font-weight: bold;
-        color: #1E3A5F;
-        padding: 0.5rem 0;
-        border-bottom: 3px solid #667eea;
-        margin-bottom: 1rem;
+        font-size: 1.28rem;
+        font-weight: 650;
+        color: var(--ink);
+        padding-bottom: 0.55rem;
+        margin-bottom: 0.75rem;
+        border-bottom: 1px solid var(--line);
     }
-    
-    /* Metric card styling - gradient background cards */
-    .metric-card {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        padding: 1.5rem;
-        border-radius: 15px;
-        color: white;
-        text-align: center;
-        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-        margin: 0.5rem 0;
-    }
+    .metric-card, [data-testid="stMetric"] { padding: 1rem; }
     .metric-card h3 {
         margin: 0;
-        font-size: 1rem;
-        opacity: 0.9;
+        padding: 0;
+        font-size: 0.95rem;
+        font-weight: 500;
+        color: var(--muted);
     }
     .metric-card h2 {
-        margin: 0.5rem 0;
-        font-size: 2rem;
+        margin: 0.35rem 0 0;
+        padding: 0;
+        font-size: clamp(1.35rem, 2.1vw, 2rem);
+        font-variant-numeric: tabular-nums;
     }
-    
-    /* Segment badge styling for visual tags */
-    .segment-badge {
-        display: inline-block;
-        padding: 0.5rem 1.5rem;
-        border-radius: 25px;
-        font-weight: bold;
-        font-size: 1.2rem;
-        margin: 0.2rem;
-        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    [data-testid="stPlotlyChart"] {
+        box-shadow: var(--glass-shadow);
+        overflow: hidden;
     }
-    
-    /* Product card styling - each recommendation as a card */
-    .product-card {
-        background: white;
-        padding: 1rem;
-        border-radius: 10px;
-        border-left: 5px solid #667eea;
-        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-        margin: 0.5rem 0;
-        transition: transform 0.3s;
+    .segment-result {
+        padding: 1.35rem;
+        margin-bottom: 0.75rem;
+        text-align: center;
+        border-color: var(--segment-color);
     }
-    .product-card:hover {
-        transform: translateX(5px);  /* Slight hover animation */
-        box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    .segment-result-icon { font-size: 2.3rem; }
+    .segment-result-name {
+        font-size: 1.8rem;
+        font-weight: 750;
+        color: var(--segment-color);
     }
-    .product-card .rank {
-        font-size: 1.5rem;
-        font-weight: bold;
-        color: #667eea;
+    .segment-result-description, .card-detail, .footer { color: var(--muted); }
+
+    .search-card, .product-card { padding: 0.85rem 1rem; }
+    .search-card { margin-bottom: 0.75rem; }
+    .product-card { margin: 0.4rem 0; }
+    .product-card-row, .product-card-stats {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
     }
-    .product-card .name {
-        font-size: 1.1rem;
-        font-weight: bold;
-        color: #1E3A5F;
+    .product-card-stats { flex-wrap: wrap; margin-top: 0.25rem; }
+    .product-card-info { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+    .product-card-score { text-align: right; }
+    .card-title { font-weight: 700; color: var(--ink); }
+    .card-detail { font-size: 0.85rem; }
+    .product-card .rank, .similarity-value { color: var(--cyan); font-weight: 700; }
+    .similarity-track {
+        margin-top: 0.65rem;
+        height: 0.38rem;
+        background: rgba(184, 198, 238, 0.17);
+        border-radius: 999px;
+        overflow: hidden;
     }
-    .product-card .score {
-        font-size: 0.9rem;
-        color: #666;
+    .similarity-fill {
+        height: 100%;
+        width: var(--similarity);
+        background: var(--accent);
+        border-radius: inherit;
     }
-    
-    /* Custom button styling - gradient buttons */
-    .stButton button {
-        width: 100%;
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        color: white;
-        font-weight: bold;
-        font-size: 1.1rem;
-        padding: 0.5rem 1rem;
-        border-radius: 10px;
-        border: none;
-        transition: all 0.3s;
+
+    [data-testid="stButton"] button {
+        background: var(--accent);
+        color: #121b32;
+        font-weight: 700;
+        border: 1px solid rgba(220, 231, 255, 0.26);
+        box-shadow: 0 4px 18px rgba(129, 100, 233, 0.24);
     }
-    .stButton button:hover {
-        transform: scale(1.02);
-        box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    [data-testid="stButton"] button:hover {
+        color: #121b32;
+        border-color: var(--cyan);
+        box-shadow: 0 4px 22px rgba(105, 217, 239, 0.38);
     }
-    
-    /* Info box styling for tips and explanations */
-    .info-box {
-        background: #f8f9fa;
-        padding: 1rem;
-        border-radius: 10px;
-        border-left: 4px solid #667eea;
-        margin: 1rem 0;
-    }
-    
-    /* Footer styling */
+
     .footer {
         text-align: center;
-        padding: 2rem;
-        color: #666;
-        border-top: 1px solid #e0e0e0;
-        margin-top: 2rem;
+        padding: 1.25rem 0.5rem;
+        border-top: 1px solid var(--line);
+        margin-top: 1.5rem;
     }
+    .footer p + p { font-size: 0.83rem; }
 </style>
 """, unsafe_allow_html=True)  # unsafe_allow_html=True required for custom CSS
 
@@ -682,40 +790,52 @@ if models is None:
 # ============================================================================
 
 with st.sidebar:
-    # App title in sidebar
-    st.markdown("# 🛍️ Shopper Spectrum")
-    st.markdown("---")
-    
-    # Navigation radio buttons
+    st.markdown("""
+    <div class="sidebar-brand">
+        <span class="sidebar-logo" aria-hidden="true">🛍️</span>
+        <div><strong>Shopper Spectrum</strong><small>Customer Intelligence</small></div>
+    </div>
+    """, unsafe_allow_html=True)
+
     page = st.radio(
-        "📌 Navigate",
-        ["🎯 Customer Segmentation", "🔍 Product Recommendations", "📊 Dashboard"],
-        index=0  # Default to first page
+        "Navigation",
+        ["📊 Dashboard", "🎯 Customer Segmentation", "🔍 Product Recommendations"],
+        index=1
     )
-    
-    st.markdown("---")
-    
-    # System information section
-    st.markdown("### 📊 System Info")
+
     if models['rfm_data'] is not None:
-        st.markdown(f"**Total Customers:** {models['rfm_data'].shape[0]:,}")
+        customer_count = models['rfm_data'].shape[0]
     else:
-        st.markdown(f"**Total Customers:** {models['segmentation']['rfm_data'].shape[0]:,}")
-    st.markdown(f"**Clusters:** {models['segmentation']['n_clusters']}")
-    
-    st.markdown("---")
-    
-    # Quick stats section showing segment distribution
+        customer_count = models['segmentation']['rfm_data'].shape[0]
+
+    legend_items = []
+    quick_stats = [
+        f"<div><dt>Total Customers</dt><dd>{customer_count:,}</dd></div>",
+        f"<div><dt>Clusters</dt><dd>{models['segmentation']['n_clusters']}</dd></div>",
+    ]
     if models['cluster_summary'] is not None:
-        st.markdown("### 📈 Quick Stats")
         for _, row in models['cluster_summary'].iterrows():
-            color = get_segment_color(row['Segment_Label'])
-            # Display colored dot with segment name and size
-            st.markdown(
-                f"<span style='color:{color};font-weight:bold'>●</span> "
-                f"{row['Segment_Label']}: {row['Size']:,} ({row['Percentage']:.1f}%)",
-                unsafe_allow_html=True
+            segment = row['Segment_Label']
+            color = get_segment_color(segment)
+            legend_items.append(
+                f'<li><span class="segment-dot" style="--segment-color: {color}" '
+                f'aria-hidden="true"></span>{segment}</li>'
             )
+            quick_stats.append(
+                f"<div><dt>{segment}</dt><dd>{row['Size']:,} ({row['Percentage']:.1f}%)</dd></div>"
+            )
+
+    if legend_items:
+        st.markdown(
+            '<section class="sidebar-legend"><h2>Segment Legend</h2>'
+            f'<ul>{"".join(legend_items)}</ul></section>',
+            unsafe_allow_html=True
+        )
+    st.markdown(
+        '<section class="sidebar-stats"><h2>Quick Stats</h2>'
+        f'<dl>{"".join(quick_stats)}</dl></section>',
+        unsafe_allow_html=True
+    )
 
 # ============================================================================
 # SECTION 8: PAGE - CUSTOMER SEGMENTATION
@@ -769,7 +889,7 @@ if page == "🎯 Customer Segmentation":
             )
         
         # Predict button
-        predict_clicked = st.button("🔮 Predict Customer Segment", use_container_width=True)
+        predict_clicked = st.button("🔮 Predict Customer Segment", width="stretch")
         
         # RFM explanation expander
         with st.expander("📖 Understanding RFM"):
@@ -800,18 +920,10 @@ if page == "🎯 Customer Segmentation":
                     
                     # Display segment result with styling
                     st.markdown(f"""
-                    <div style="background: linear-gradient(135deg, {color}22 0%, {color}11 100%); 
-                                padding: 2rem; border-radius: 15px; border: 2px solid {color};
-                                margin: 1rem 0;">
-                        <div style="text-align: center;">
-                            <div style="font-size: 4rem;">{emoji}</div>
-                            <div style="font-size: 2.5rem; font-weight: bold; color: {color};">
-                                {segment}
-                            </div>
-                            <div style="font-size: 1rem; color: #666; margin-top: 0.5rem;">
-                                {get_segment_description(segment)}
-                            </div>
-                        </div>
+                    <div class="segment-result" style="--segment-color: {color}">
+                        <div class="segment-result-icon" aria-hidden="true">{emoji}</div>
+                        <div class="segment-result-name">{segment}</div>
+                        <div class="segment-result-description">{get_segment_description(segment)}</div>
                     </div>
                     """, unsafe_allow_html=True)
                     
@@ -888,7 +1000,7 @@ if page == "🎯 Customer Segmentation":
                             height=400
                         )
                         
-                        st.plotly_chart(fig, use_container_width=True)
+                        st.plotly_chart(fig, width="stretch")
                 else:
                     st.error("❌ Could not predict segment. Please check your input values.")
 
@@ -929,7 +1041,7 @@ elif page == "🔍 Product Recommendations":
             step=1
         )
         
-        search_clicked = st.button("🔍 Find Similar Products", use_container_width=True)
+        search_clicked = st.button("🔍 Find Similar Products", width="stretch")
         
         # Show matching products as user types (autocomplete-like)
         if product_input and not search_clicked:
@@ -975,12 +1087,10 @@ elif page == "🔍 Product Recommendations":
                     
                     if original is not None:
                         st.markdown(f"""
-                        <div style="background: #f0f4ff; padding: 1rem; border-radius: 10px; border: 2px solid #667eea; margin-bottom: 1rem;">
-                            <div style="font-size: 0.9rem; color: #666;">🔍 You searched for:</div>
-                            <div style="font-size: 1.2rem; font-weight: bold; color: #1E3A5F;">
-                                {original['Description']}
-                            </div>
-                            <div style="font-size: 0.9rem; color: #666;">Stock Code: {original['StockCode']}</div>
+                        <div class="search-card">
+                            <div class="card-detail">🔍 You searched for:</div>
+                            <div class="card-title">{original['Description']}</div>
+                            <div class="card-detail">Stock Code: {original['StockCode']}</div>
                         </div>
                         """, unsafe_allow_html=True)
                     
@@ -994,29 +1104,22 @@ elif page == "🔍 Product Recommendations":
                         # Each recommendation as a card
                         st.markdown(f"""
                         <div class="product-card">
-                            <div style="display: flex; align-items: center; gap: 1rem;">
+                            <div class="product-card-row">
                                 <div class="rank">#{idx}</div>
-                                <div style="flex: 1;">
-                                    <div class="name">{row['Description']}</div>
-                                    <div style="display: flex; gap: 1rem; margin-top: 0.3rem;">
-                                        <span style="color: #666; font-size: 0.85rem;">
-                                            📦 {row['Total_Quantity_Sold']:,} sold
-                                        </span>
-                                        <span style="color: #666; font-size: 0.85rem;">
-                                            👤 {row['Unique_Buyers']:,} buyers
-                                        </span>
+                                <div class="product-card-info">
+                                    <div class="card-title">{row['Description']}</div>
+                                    <div class="product-card-stats card-detail">
+                                        <span>📦 {row['Total_Quantity_Sold']:,} sold</span>
+                                        <span>👤 {row['Unique_Buyers']:,} buyers</span>
                                     </div>
                                 </div>
-                                <div style="text-align: right;">
-                                    <div style="font-size: 1.2rem; font-weight: bold; color: #667eea;">
-                                        {similarity_pct:.1f}%
-                                    </div>
-                                    <div style="font-size: 0.8rem; color: #666;">similar</div>
+                                <div class="product-card-score">
+                                    <div class="similarity-value">{similarity_pct:.1f}%</div>
+                                    <div class="card-detail">similar</div>
                                 </div>
                             </div>
-                            <!-- Similarity progress bar -->
-                            <div style="margin-top: 0.5rem; background: #e8edf5; border-radius: 5px; height: 6px;">
-                                <div style="background: linear-gradient(90deg, #667eea, #764ba2); width: {similarity_pct}%; height: 100%; border-radius: 5px;"></div>
+                            <div class="similarity-track" aria-hidden="true">
+                                <div class="similarity-fill" style="--similarity: {similarity_pct}%"></div>
                             </div>
                         </div>
                         """, unsafe_allow_html=True)
@@ -1025,7 +1128,7 @@ elif page == "🔍 Product Recommendations":
                     with st.expander("📊 View All Recommendations as Table"):
                         st.dataframe(
                             recommendations,
-                            use_container_width=True,
+                            width="stretch",
                             hide_index=True
                         )
                 else:
@@ -1112,7 +1215,7 @@ else:
             )
             fig.update_traces(textposition='inside', textinfo='percent+label')
             fig.update_layout(height=400)
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, width="stretch")
         else:
             st.info("Cluster summary not available")
     
@@ -1130,7 +1233,7 @@ else:
             
             st.dataframe(
                 display_df[['Segment_Label', 'Size', 'Percentage', 'Avg_Recency', 'Avg_Frequency', 'Avg_Monetary']],
-                use_container_width=True,
+                width="stretch",
                 hide_index=True,
                 column_config={
                     'Segment_Label': 'Segment',
@@ -1161,7 +1264,7 @@ else:
             color_discrete_sequence=['#667eea']
         )
         fig.update_layout(height=300)
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
     
     with col2:
         # Frequency distribution
@@ -1173,7 +1276,7 @@ else:
             color_discrete_sequence=['#2ecc71']
         )
         fig.update_layout(height=300)
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
     
     with col3:
         # Monetary distribution
@@ -1185,7 +1288,7 @@ else:
             color_discrete_sequence=['#e74c3c']
         )
         fig.update_layout(height=300)
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
 
 # ============================================================================
 # SECTION 11: FOOTER
@@ -1195,7 +1298,7 @@ else:
 st.markdown("""
 <div class="footer">
     <p>🛍️ Shopper Spectrum - Customer Intelligence Platform</p>
-    <p style="font-size: 0.8rem; color: #999;">
+    <p>
         Powered by Machine Learning | RFM Analysis | Collaborative Filtering
     </p>
 </div>
